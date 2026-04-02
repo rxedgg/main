@@ -1,4 +1,3 @@
-import { createStoredOrder, getStoredOrderById } from "@/lib/storefront-db";
 import {
   createMedusaOrder,
   getMedusaLookbookNotes,
@@ -51,6 +50,7 @@ const localCommerceProvider: CommerceProvider = {
     return catalog.lookbookNotes;
   },
   async createOrder(input) {
+    const { createStoredOrder } = await import("@/lib/storefront-db");
     const stored = await createStoredOrder(input);
     return {
       id: stored.id,
@@ -72,6 +72,7 @@ const localCommerceProvider: CommerceProvider = {
     };
   },
   async getOrderById(orderId) {
+    const { getStoredOrderById } = await import("@/lib/storefront-db");
     const stored = await getStoredOrderById(orderId);
 
     if (!stored) {
