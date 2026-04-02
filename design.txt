@@ -1,0 +1,119 @@
+UI Design Document: "Synth Era Hero Section"
+
+1. Overview
+This UI represents a premium designer clothing landing page hero section focused on:
+- High-end fashion branding
+- Product spotlight for a signature jacket
+- Preorder conversion
+
+The design uses a dark, futuristic aesthetic with neon accents to convey exclusivity and modern style.
+
+2. Layout Structure
+
+Header
+- Left: logo "SYNTH ERA"
+- Center: navigation menu
+  - Collection
+  - Concept
+  - Editorials
+  - Lookbook
+- Right: CTA button "Preorder"
+- Layout type: flex or grid with space between regions
+- Horizontal padding: approximately 24px to 40px
+
+Hero Section
+
+Background
+- Dark gradient from black into deep violet glow
+- Subtle vignette edges
+- Large faded background text: "SYNTH ERA"
+
+Centerpiece Product
+- Floating jacket visual
+- Positioned at center
+- Slight glow and shadow for depth
+- Overlapping text and atmosphere layers
+
+Left Content Block
+- Title: "Modern Armor"
+- Accent script overlay in violet
+- Subtitle: "Created for you."
+- Short product description
+- Label: "Limited Pre-Orders"
+- Alignment: left
+- Width target: approximately 30% to 35%
+
+Right Content Card
+- Small glass-style supporting card
+- Title: "This month's exclusive"
+- Supporting description
+- CTA: "See more info"
+- Positioned mid-right
+- Rounded corners and blurred background
+
+3. Visual Design System
+
+Color Palette
+- Primary background: #0A0A0A
+- Accent purple: #7B2EFF
+- Primary text: #FFFFFF
+- Secondary text: #A0A0A0
+- Glass card surface: rgba(255,255,255,0.05)
+
+Typography
+- Main heading: bold condensed sans serif
+- Accent text: handwritten or brush script in purple
+- Body text: clean modern sans serif
+
+Components
+- Buttons
+  - Rounded rectangle
+  - Thin white outline or strong filled accent
+  - Hover glow or fill effect
+- Glass card
+  - Background blur
+  - Low opacity white overlay
+  - Soft shadow
+  - Border radius around 16px
+
+4. UX Decisions
+- Product-first composition with the jacket as the focal point
+- Minimal distractions and strong hierarchy
+- Premium feel through dark UI, glow, and generous spacing
+- Clear preorder CTA that remains visible
+- Storytelling through the "Modern Armor" framing
+
+5. Responsive Behavior
+
+Desktop
+- Full layout with centered product focus
+
+Tablet
+- Reduced text size
+- Supporting card moves below the product stage
+
+Mobile
+- Stacked layout
+- Logo plus menu toggle
+- Product visual first
+- Text content and CTA below
+- Hide the large watermark text
+
+6. Spacing and Grid
+- Container max width: approximately 1200px to 1400px
+- Grid basis: 12-column system
+- Section padding: approximately 80px to 120px vertically
+- Gap scale: 16px, 24px, 32px
+
+7. Developer Notes
+- Use CSS Grid and Flexbox
+- Background glow via radial gradients
+- Glass effect via `backdrop-filter: blur(...)`
+- Use layered positioning with `z-index`
+- Optimize hero media and avoid unnecessary payload
+
+8. Enhancements
+- Subtle floating animation for the jacket
+- Cursor-reactive glow
+- Scroll-triggered text transitions
+- Lightweight 3D tilt interaction

@@ -1,0 +1,69 @@
+{
+  "products": [
+    {
+      "id": "black-prism",
+      "name": "Black Prism Jacket",
+      "handle": "black-prism-jacket",
+      "image": "/media/black-prism.svg",
+      "gallery": ["/media/black-prism.svg", "/media/black-prism-detail.svg"],
+      "priceCents": 42000,
+      "price": "$420",
+      "status": "Preorder",
+      "summary": "Angular outer shell with tonal paneling, magnetic cuffs, and reflective trims.",
+      "description": "Black Prism is the signature Synth Era silhouette, built to feel sculpted and protective while remaining sharp enough for editorial styling and everyday wear.",
+      "materials": ["Technical shell exterior", "Soft brushed lining", "Reflective trim"],
+      "care": ["Cold spot clean", "Air dry only", "Store on a structured hanger"],
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "collection": "Drop 01",
+      "accent": "violet"
+    },
+    {
+      "id": "ghost-static",
+      "name": "Ghost Static Coat",
+      "handle": "ghost-static-coat",
+      "image": "/media/ghost-static.svg",
+      "gallery": ["/media/ghost-static.svg"],
+      "priceCents": 46000,
+      "price": "$460",
+      "status": "Available",
+      "summary": "Matte volume, hidden pockets, and a silver undertone under direct light.",
+      "description": "Ghost Static softens the Synth Era language into a longline coat, balancing subtle structure with hidden utility and a colder monochrome finish.",
+      "materials": ["Matte woven shell", "Quilted interior panel", "Satin-bound seams"],
+      "care": ["Dry clean recommended", "Do not bleach", "Steam on low heat"],
+      "sizes": ["S", "M", "L", "XL"],
+      "collection": "Drop 02",
+      "accent": "silver"
+    },
+    {
+      "id": "neon-ash",
+      "name": "Neon Ash Bomber",
+      "handle": "neon-ash-bomber",
+      "image": "/media/neon-ash.svg",
+      "gallery": ["/media/neon-ash.svg"],
+      "priceCents": 36000,
+      "price": "$360",
+      "status": "Sold Out",
+      "summary": "Deep charcoal bomber with ribbed structure and edge-lit violet interior.",
+      "description": "Neon Ash brings the collection into a more compact shape, keeping the dramatic palette and atmosphere while leaning into lighter layering.",
+      "materials": ["Structured twill", "Rib knit collar and hem", "Contrast interior"],
+      "care": ["Machine wash cold", "Wash inside out", "Lay flat to dry"],
+      "sizes": ["XS", "S", "M", "L"],
+      "collection": "Drop 03",
+      "accent": "plum"
+    }
+  ],
+  "lookbookNotes": [
+    {
+      "title": "Desktop",
+      "description": "Large hero, centered product focus, and supporting content placed around the stage for a cinematic first impression."
+    },
+    {
+      "title": "Tablet",
+      "description": "A tighter composition that keeps the stage visual prominent while moving support content into a calmer vertical rhythm."
+    },
+    {
+      "title": "Mobile",
+      "description": "Stacked sections, simple navigation, and a clear preorder path that prioritizes speed and thumb-friendly interaction."
+    }
+  ]
+}

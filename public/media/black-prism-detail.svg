@@ -1,0 +1,14 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="40" fill="#09080F"/>
+  <ellipse cx="280" cy="230" rx="220" ry="220" fill="rgba(141,64,255,0.22)"/>
+  <rect x="84" y="84" width="1032" height="732" rx="34" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <path d="M440 192H760L818 280L760 724H440L382 280L440 192Z" fill="url(#paint0_linear_4)" stroke="rgba(255,255,255,0.16)" stroke-width="3"/>
+  <rect x="592" y="266" width="16" height="412" rx="8" fill="rgba(255,255,255,0.82)"/>
+  <defs>
+    <linearGradient id="paint0_linear_4" x1="600" y1="192" x2="600" y2="724" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171822"/>
+      <stop offset="0.6" stop-color="#281C37"/>
+      <stop offset="1" stop-color="#090A10"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,141 @@
+Product Requirements Document (PRD): Synth Era Storefront
+
+1. Executive Summary
+Project Name: Synth Era
+Objective: Build a premium, mobile-first storefront for a fashion brand focused on limited outerwear drops, preorder conversion, and editorial presentation.
+Business Model: Direct-to-consumer fashion brand with limited releases, waitlist capture, preorder drops, and standard ecommerce fulfillment.
+Target Audience: Style-conscious shoppers who are drawn to futuristic design, premium presentation, and limited-run apparel.
+
+2. Product Goals
+- Present Synth Era as a distinct premium fashion brand.
+- Convert visitors into waitlist or preorder customers.
+- Showcase hero products with strong visual storytelling.
+- Support a clean path from discovery to purchase on desktop and mobile.
+- Create a foundation that can expand into a broader collection over time.
+
+3. MVP Scope
+
+A. Brand Landing Experience
+- Hero section featuring the current signature product.
+- Collection overview for current and upcoming drops.
+- Editorial and lookbook sections to support brand storytelling.
+- Persistent preorder or waitlist CTA.
+
+B. Storefront Basics
+- Product listing page for active products and drops.
+- Product detail page with gallery, sizing, materials, care notes, and shipping details.
+- Cart and checkout flow.
+- Order confirmation page.
+- Basic account-less guest checkout.
+
+C. Customer Post-Purchase Experience
+- Order status page or link to shipping updates.
+- Order confirmation and shipping emails.
+- Contact and support entry point.
+
+D. Content Management
+- Admin workflow for publishing products, collections, and editorial content.
+- Media management for optimized imagery.
+
+4. Out of Scope for V1
+- AI recommendations
+- Native mobile app
+- Marketplace or multi-vendor features
+- Supplier portals
+- Crypto payments
+- Advanced personalization
+- Loyalty or affiliate systems
+- Complex automation beyond basic email flows
+
+5. Core User Flows
+
+A. Browse and Discover
+1. User lands on the homepage.
+2. User explores the hero, collection highlights, and editorials.
+3. User selects a featured product or collection.
+
+B. Product Evaluation
+1. User views a product detail page.
+2. User checks gallery images, product details, size options, and shipping notes.
+3. User chooses a size and adds the item to cart.
+
+C. Checkout
+1. User reviews cart contents.
+2. User enters shipping and payment details.
+3. User places the order and receives confirmation.
+
+D. Post-Purchase
+1. User receives an order confirmation email.
+2. User receives shipping updates when fulfillment begins.
+3. User can contact support if needed.
+
+6. Functional Requirements
+
+A. Homepage
+- Sticky navigation with preorder CTA.
+- Editorial hero section.
+- Section-based storytelling for collection, concept, editorials, and lookbook.
+- Waitlist form or preorder CTA.
+
+B. Catalog and Product Pages
+- Product cards with image, name, price, and status.
+- Product detail page with:
+  - Image gallery
+  - Price
+  - Size selection
+  - Availability or preorder state
+  - Description
+  - Materials and care
+  - Shipping and returns summary
+
+C. Cart and Checkout
+- Add to cart, update quantity, and remove items.
+- Guest checkout.
+- Shipping address and payment capture.
+- Tax and shipping calculation.
+
+D. Orders
+- Order creation and confirmation.
+- Order lifecycle states:
+  - Draft
+  - Pending Payment
+  - Paid
+  - Preparing
+  - Shipped
+  - Delivered
+  - Cancelled
+  - Refunded
+
+E. Support
+- Contact form or support email entry point.
+- FAQ content for sizing, shipping, and returns.
+
+7. Non-Functional Requirements
+- Mobile-first responsive layout.
+- Fast first load with optimized images and minimal layout shift.
+- Accessibility baseline with semantic structure, visible focus states, and keyboard navigation.
+- SEO-friendly metadata and crawlable content.
+- Basic analytics for page views, product clicks, add-to-cart events, and preorder submissions.
+- Error monitoring for storefront and checkout flows.
+
+8. Brand and Design Direction
+- Visual identity: dark, futuristic, premium.
+- Accent color: neon violet.
+- Typography: condensed display heading, expressive accent script, modern sans body copy.
+- Product-first composition with minimal distractions.
+- Premium glass and glow effects used sparingly to support hierarchy.
+
+9. Success Metrics
+- Homepage to product click-through rate
+- Waitlist or preorder conversion rate
+- Add-to-cart rate
+- Checkout completion rate
+- Mobile engagement quality
+- Page load performance under target budgets
+
+10. Future Expansion
+- Expanded catalog and seasonal collections
+- Customer accounts and saved profiles
+- Back-in-stock notifications
+- Editorial CMS enhancements
+- Internationalization and multi-currency support

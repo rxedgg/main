@@ -1,0 +1,13 @@
+import { NextResponse } from "next/server";
+import { listRecentOrders } from "@/lib/storefront-db";
+
+function getLimit(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const limit = Number(searchParams.get("limit") ?? "8");
+  return Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 50) : 8;
+}
+
+export async function GET(request: Request) {
+  const orders = await listRecentOrders(getLimit(request));
+  return NextResponse.json({ orders });
+}

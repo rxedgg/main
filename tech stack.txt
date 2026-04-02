@@ -1,0 +1,187 @@
+Technical Specification: Synth Era Storefront
+
+1. Recommended Stack
+
+Frontend
+- Next.js 15+ with App Router
+- TypeScript
+- Tailwind CSS for styling
+
+Why
+- Strong SEO support for a content-led storefront
+- Flexible routing for landing pages, product pages, and checkout flows
+- Good performance defaults for image-heavy marketing pages
+
+Backend / Commerce
+- MedusaJS v2 for commerce backend
+
+Why
+- Headless architecture fits a custom premium storefront
+- Supports products, carts, orders, customers, and admin workflows
+- Keeps business logic separate from the frontend
+
+Database
+- PostgreSQL
+
+Why
+- Reliable relational data model for products, orders, and inventory
+- Good fit for MedusaJS and future operational reporting
+
+Media
+- Cloudinary or equivalent optimized image CDN
+
+Why
+- Responsive delivery for editorial and product imagery
+- Easier asset transformations and compression
+
+Payments
+- Stripe
+
+Why
+- Fast setup for standard ecommerce
+- Strong developer tooling and checkout support
+
+Hosting
+- Vercel for frontend
+- Railway, Render, or similar managed Node hosting for backend
+- Managed PostgreSQL provider
+
+2. Architecture
+
+Frontend responsibilities
+- Render marketing pages and product pages
+- Fetch product and collection data from backend APIs
+- Handle cart UI and checkout handoff
+- Capture waitlist submissions
+
+Backend responsibilities
+- Store products, variants, prices, and inventory
+- Manage carts and orders
+- Process payment and fulfillment state changes
+- Provide admin workflows for content and product operations
+
+3. MVP Routes
+- `/` Homepage
+- `/collection` Collection listing
+- `/product/[handle]` Product detail page
+- `/cart` Cart
+- `/checkout` Checkout
+- `/order/[id]` Order confirmation or status
+- `/support` Support page
+
+4. Data Models
+
+Product
+- id
+- name
+- slug
+- short_description
+- full_description
+- price
+- status
+- collection_id
+- materials
+- care_notes
+
+Variant
+- id
+- product_id
+- size
+- sku
+- inventory_quantity
+
+Collection
+- id
+- name
+- slug
+- description
+- hero_image
+
+Media Asset
+- id
+- product_id or collection_id
+- url
+- alt_text
+- sort_order
+
+Cart
+- id
+- line_items
+- subtotal
+- shipping_total
+- tax_total
+- total
+
+Order
+- id
+- customer_email
+- shipping_address
+- billing_address
+- line_items
+- payment_status
+- fulfillment_status
+- tracking_number
+- created_at
+
+5. Order Lifecycle
+- Draft: cart exists but order not placed
+- Pending Payment: checkout submitted, payment awaiting confirmation
+- Paid: payment captured successfully
+- Preparing: order is being packed
+- Shipped: tracking issued
+- Delivered: shipment completed
+- Cancelled: order cancelled before shipment
+- Refunded: payment refunded fully or partially
+
+6. Content and CMS Strategy
+- Products and orders managed in Medusa admin
+- Editorial and homepage sections can begin as code-driven content for MVP
+- If content frequency increases, add a lightweight CMS later
+
+7. Performance Targets
+- Largest Contentful Paint under 2.5 seconds on a mid-tier mobile device
+- Optimized product and hero media
+- Lazy loading below-the-fold imagery
+- Minimal client-side JavaScript on landing pages
+
+8. Accessibility Targets
+- Semantic headings and landmarks
+- Keyboard-accessible navigation and forms
+- Sufficient color contrast
+- Visible focus states
+- Meaningful image alt text
+
+9. Analytics and Monitoring
+- Analytics events:
+  - Page view
+  - Hero CTA click
+  - Product click
+  - Add to cart
+  - Checkout start
+  - Purchase complete
+  - Waitlist submit
+- Monitoring:
+  - Frontend error tracking
+  - Backend error tracking
+  - Payment webhook logging
+
+10. Implementation Phases
+
+Phase 1: Brand Foundation
+- Finalize homepage design system
+- Build responsive marketing homepage
+
+Phase 2: Commerce Core
+- Set up backend
+- Model products and variants
+- Build product pages, cart, and checkout
+
+Phase 3: Operations and QA
+- Add order status handling
+- Add transactional emails
+- Add analytics and monitoring
+
+Phase 4: Content Expansion
+- Add collection pages
+- Add richer editorial modules
+- Improve search, filtering, and merchandising
