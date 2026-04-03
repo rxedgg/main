@@ -68,7 +68,7 @@ export function SiteHeader() {
         </nav>
 
         <Link className="button button-outline desktop-preorder" href="/checkout">
-          Cart / Checkout
+          Bag / Checkout
         </Link>
       </header>
 
@@ -105,7 +105,7 @@ export function SiteHeader() {
           </div>
 
           <Link className="button button-solid mobile-nav-cta" href="/checkout" onClick={() => setOpen(false)}>
-            Cart / Checkout
+            Bag / Checkout
           </Link>
         </div>
       </div>

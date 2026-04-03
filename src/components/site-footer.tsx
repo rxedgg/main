@@ -5,10 +5,10 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-brand">
         <p className="eyebrow">Synth Era</p>
-        <h2>Sharper outerwear, quieter storefront.</h2>
+        <h2>Sharper outerwear, darker presentation.</h2>
         <p>
-          A small release system for architectural cold-weather pieces, presented with more
-          restraint and more atmosphere.
+          A focused release system for architectural cold-weather pieces, now framed with a
+          more modern dark UI and a cleaner editorial cadence.
         </p>
       </div>
 
