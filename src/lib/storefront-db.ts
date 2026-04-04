@@ -79,6 +79,22 @@ export type AnalyticsSummary = {
   recentEvents: AnalyticsEventRecord[];
 };
 
+export type AuthUserRecord = {
+  id: string;
+  email: string;
+  passwordHash: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type AuthSessionRecord = {
+  id: string;
+  userId: string;
+  tokenHash: string;
+  expiresAt: string;
+  createdAt: string;
+};
+
 export type NotificationOutboxRecord = {
   id: string;
   template: "order_confirmation" | "shipping_update";
@@ -140,6 +156,26 @@ function mapCustomerRow(row: Record<string, unknown>): CustomerRecord {
     postalCode: String(row.postal_code),
     createdAt: String(row.created_at),
     updatedAt: String(row.updated_at)
+  };
+}
+
+function mapAuthUserRow(row: Record<string, unknown>): AuthUserRecord {
+  return {
+    id: String(row.id),
+    email: String(row.email),
+    passwordHash: String(row.password_hash),
+    createdAt: String(row.created_at),
+    updatedAt: String(row.updated_at)
+  };
+}
+
+function mapAuthSessionRow(row: Record<string, unknown>): AuthSessionRecord {
+  return {
+    id: String(row.id),
+    userId: String(row.user_id),
+    tokenHash: String(row.token_hash),
+    expiresAt: String(row.expires_at),
+    createdAt: String(row.created_at)
   };
 }
 
@@ -265,6 +301,23 @@ function createSchema(db: DatabaseSync) {
       subject TEXT NOT NULL,
       status TEXT NOT NULL,
       created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS auth_users (
+      id TEXT PRIMARY KEY,
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS auth_sessions (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      token_hash TEXT NOT NULL UNIQUE,
+      expires_at TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      FOREIGN KEY (user_id) REFERENCES auth_users(id) ON DELETE CASCADE
     );
   `);
 }
@@ -1075,4 +1128,87 @@ export async function listNotificationsForOrder(
     status: "queued",
     createdAt: String(row.created_at)
   }));
+}
+
+export async function getAuthUserByEmail(email: string): Promise<AuthUserRecord | null> {
+  const db = await initializeDatabase();
+  const row = db
+    .prepare("SELECT * FROM auth_users WHERE email = ?")
+    .get(email.trim().toLowerCase()) as Record<string, unknown> | undefined;
+
+  return row ? mapAuthUserRow(row) : null;
+}
+
+export async function createAuthUser(input: {
+  email: string;
+  passwordHash: string;
+}): Promise<AuthUserRecord> {
+  const db = await initializeDatabase();
+  const now = new Date().toISOString();
+  const id = createId("USR");
+  const normalizedEmail = input.email.trim().toLowerCase();
+
+  db.prepare(`
+    INSERT INTO auth_users (id, email, password_hash, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?)
+  `).run(id, normalizedEmail, input.passwordHash, now, now);
+
+  return {
+    id,
+    email: normalizedEmail,
+    passwordHash: input.passwordHash,
+    createdAt: now,
+    updatedAt: now
+  };
+}
+
+export async function createAuthSession(input: {
+  userId: string;
+  tokenHash: string;
+  expiresAt: string;
+}): Promise<AuthSessionRecord> {
+  const db = await initializeDatabase();
+  const id = createId("SES");
+  const createdAt = new Date().toISOString();
+
+  db.prepare(`
+    INSERT INTO auth_sessions (id, user_id, token_hash, expires_at, created_at)
+    VALUES (?, ?, ?, ?, ?)
+  `).run(id, input.userId, input.tokenHash, input.expiresAt, createdAt);
+
+  return {
+    id,
+    userId: input.userId,
+    tokenHash: input.tokenHash,
+    expiresAt: input.expiresAt,
+    createdAt
+  };
+}
+
+export async function deleteAuthSessionByTokenHash(tokenHash: string) {
+  const db = await initializeDatabase();
+  db.prepare("DELETE FROM auth_sessions WHERE token_hash = ?").run(tokenHash);
+}
+
+export async function deleteExpiredAuthSessions() {
+  const db = await initializeDatabase();
+  db.prepare("DELETE FROM auth_sessions WHERE expires_at <= ?").run(new Date().toISOString());
+}
+
+export async function getAuthUserBySessionTokenHash(
+  tokenHash: string
+): Promise<AuthUserRecord | null> {
+  const db = await initializeDatabase();
+  await deleteExpiredAuthSessions();
+  const row = db
+    .prepare(`
+      SELECT auth_users.*
+      FROM auth_sessions
+      INNER JOIN auth_users ON auth_users.id = auth_sessions.user_id
+      WHERE auth_sessions.token_hash = ? AND auth_sessions.expires_at > ?
+      LIMIT 1
+    `)
+    .get(tokenHash, new Date().toISOString()) as Record<string, unknown> | undefined;
+
+  return row ? mapAuthUserRow(row) : null;
 }

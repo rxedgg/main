@@ -1,9 +1,11 @@
 import {
   addProductAction,
+  logoutAction,
   removeProductAction,
   updateOrderStatusAction
 } from "@/app/actions";
 import { getProducts } from "@/data/store";
+import { requireAdminUser } from "@/lib/auth";
 import { getCommerceReadiness } from "@/lib/commerce-readiness";
 import { getPersistenceStrategy } from "@/lib/persistence-strategy";
 import {
@@ -15,6 +17,7 @@ import {
 } from "@/lib/storefront-db";
 
 export default async function AdminPage() {
+  const adminUser = await requireAdminUser("/admin");
   const [products, waitlistSignups, supportRequests, analytics, notifications, orders] = await Promise.all([
     getProducts(),
     listRecentWaitlistSignups(),
@@ -35,14 +38,19 @@ export default async function AdminPage() {
         </div>
         <h1>Manage Products</h1>
         <p className="page-intro">
-          Add new local products to the storefront catalog or remove existing ones. This admin
-          flow currently updates the local catalog file used by the storefront.
+          Signed in as {adminUser.email}. Add new local products, upload product media directly
+          from the admin panel, and manage the catalog used by the storefront.
         </p>
-        <div className="hero-ribbon">
+        <div className="hero-ribbon admin-hero-ribbon">
           <span>Local catalog</span>
           <span>Instant revalidate</span>
-          <span>Media-ready</span>
+          <span>Direct image uploads</span>
         </div>
+        <form action={logoutAction}>
+          <button className="button button-ghost" type="submit">
+            Log out
+          </button>
+        </form>
       </section>
 
       <section className="page-hero-panel admin-status-panel">
@@ -345,17 +353,13 @@ export default async function AdminPage() {
           </label>
 
           <label>
-            Image path
-            <input name="image" type="text" placeholder="/media/black-prism.svg" />
+            Primary image
+            <input name="imageFile" type="file" accept="image/*" required />
           </label>
 
           <label>
-            Gallery paths
-            <input
-              name="gallery"
-              type="text"
-              placeholder="/media/black-prism.svg, /media/black-prism-detail.svg"
-            />
+            Gallery images
+            <input name="galleryFiles" type="file" accept="image/*" multiple />
           </label>
 
           <label>
@@ -402,6 +406,10 @@ export default async function AdminPage() {
               <div className="checkout-row">
                 <span>Price</span>
                 <strong>{product.price}</strong>
+              </div>
+              <div className="checkout-row">
+                <span>Image</span>
+                <strong>{product.image}</strong>
               </div>
               <form action={removeProductAction}>
                 <input type="hidden" name="handle" value={product.handle} />

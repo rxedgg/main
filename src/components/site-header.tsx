@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navItems = [
+  { href: "/", label: "Home" },
   { href: "/collection", label: "Collection" },
-  { href: "/#details", label: "Approach" },
   { href: "/#journal", label: "Journal" },
   { href: "/support", label: "Support" }
 ];
@@ -67,9 +67,14 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link className="button button-outline desktop-preorder" href="/checkout">
-          Bag / Checkout
-        </Link>
+        <div className="header-actions">
+          <Link className="button button-ghost desktop-auth-link" href="/login">
+            Login / Sign up
+          </Link>
+          <Link className="button button-outline desktop-preorder" href="/collection">
+            Shop Drop 01
+          </Link>
+        </div>
       </header>
 
       <div className={`mobile-nav-shell ${open ? "is-open" : ""}`.trim()}>
@@ -99,13 +104,17 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/admin" onClick={() => setOpen(false)}>
-              Admin
+            <Link href="/login" onClick={() => setOpen(false)}>
+              Admin Login
             </Link>
           </div>
 
-          <Link className="button button-solid mobile-nav-cta" href="/checkout" onClick={() => setOpen(false)}>
-            Bag / Checkout
+          <Link
+            className="button button-solid mobile-nav-cta"
+            href="/collection"
+            onClick={() => setOpen(false)}
+          >
+            Shop Drop 01
           </Link>
         </div>
       </div>

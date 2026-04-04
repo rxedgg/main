@@ -1,6 +1,8 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import {
@@ -17,8 +19,18 @@ import {
   queueNotification,
   updateStoredOrderStatus
 } from "@/lib/storefront-db";
+import {
+  clearCurrentSession,
+  getPostAuthRedirectPath,
+  requireAdminUser,
+  signInWithEmail,
+  signUpWithEmail,
+  startSession
+} from "@/lib/auth";
 import { readCatalog, writeCatalog } from "@/lib/local-catalog";
 import type { Product } from "@/lib/storefront-types";
+
+const PRODUCT_UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "products");
 
 export async function addToCartAction(formData: FormData) {
   const productHandle = String(formData.get("productHandle") ?? "");
@@ -131,6 +143,7 @@ export async function submitSupportRequestAction(formData: FormData) {
 }
 
 export async function updateOrderStatusAction(formData: FormData) {
+  await requireAdminUser("/admin");
   const orderId = String(formData.get("orderId") ?? "").trim();
   const fulfillmentStatus = String(formData.get("fulfillmentStatus") ?? "").trim() as
     | "preparing"
@@ -195,7 +208,104 @@ function parseList(value: string) {
     .filter(Boolean);
 }
 
+function getAuthRedirectTarget(formData: FormData) {
+  const nextPath = String(formData.get("next") ?? "").trim();
+  return nextPath.startsWith("/") ? nextPath : "/admin";
+}
+
+function buildAuthRedirect(nextPath: string, params: Record<string, string>) {
+  const searchParams = new URLSearchParams();
+
+  if (nextPath) {
+    searchParams.set("next", nextPath);
+  }
+
+  Object.entries(params).forEach(([key, value]) => {
+    if (value) {
+      searchParams.set(key, value);
+    }
+  });
+
+  return `/login?${searchParams.toString()}`;
+}
+
+async function saveUploadedProductImage(file: File, handle: string, index = 0) {
+  if (file.size === 0) {
+    throw new Error("Please choose an image file.");
+  }
+
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Only image uploads are supported.");
+  }
+
+  const extensionFromType = file.type.includes("svg")
+    ? "svg"
+    : file.type.split("/")[1]?.toLowerCase();
+  const extensionFromName = file.name.split(".").pop()?.toLowerCase();
+  const extension = (extensionFromType || extensionFromName || "png").replace(/[^a-z0-9]/g, "");
+  const safeHandle = slugify(handle) || "product";
+  const fileName = `${safeHandle}-${Date.now()}-${index}.${extension || "png"}`;
+  const absolutePath = path.join(PRODUCT_UPLOAD_DIR, fileName);
+  const publicPath = `/uploads/products/${fileName}`;
+  const buffer = Buffer.from(await file.arrayBuffer());
+
+  await mkdir(PRODUCT_UPLOAD_DIR, { recursive: true });
+  await writeFile(absolutePath, buffer);
+
+  return publicPath;
+}
+
+export async function signUpAction(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+  const nextPath = getAuthRedirectTarget(formData);
+  let user: Awaited<ReturnType<typeof signUpWithEmail>>;
+
+  try {
+    user = await signUpWithEmail(email, password);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unable to create account.";
+    redirect(
+      buildAuthRedirect(nextPath, {
+        mode: "signup",
+        error: message
+      })
+    );
+  }
+
+  await startSession(user.id);
+  redirect(getPostAuthRedirectPath(user, nextPath));
+}
+
+export async function loginAction(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+  const nextPath = getAuthRedirectTarget(formData);
+  let user: Awaited<ReturnType<typeof signInWithEmail>>;
+
+  try {
+    user = await signInWithEmail(email, password);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unable to sign in.";
+    redirect(
+      buildAuthRedirect(nextPath, {
+        mode: "login",
+        error: message
+      })
+    );
+  }
+
+  await startSession(user.id);
+  redirect(getPostAuthRedirectPath(user, nextPath));
+}
+
+export async function logoutAction() {
+  await clearCurrentSession();
+  redirect("/login?message=signedout");
+}
+
 export async function addProductAction(formData: FormData) {
+  await requireAdminUser("/admin");
   const name = String(formData.get("name") ?? "").trim();
 
   if (!name) {
@@ -203,16 +313,31 @@ export async function addProductAction(formData: FormData) {
   }
 
   const handleInput = String(formData.get("handle") ?? "").trim();
-  const handle = handleInput || slugify(name);
+  const handle = slugify(handleInput) || slugify(name);
   const priceCents = Number(formData.get("priceCents") ?? "0");
+
+  if (!handle) {
+    throw new Error("Please provide a product name or handle that can be turned into a URL.");
+  }
 
   if (!Number.isFinite(priceCents) || priceCents <= 0) {
     throw new Error("Price must be a positive number in cents.");
   }
 
-  const image = String(formData.get("image") ?? "").trim() || "/media/black-prism.svg";
-  const galleryInput = String(formData.get("gallery") ?? "").trim();
-  const gallery = galleryInput ? parseList(galleryInput) : [image];
+  const imageFile = formData.get("imageFile");
+  const galleryFiles = formData
+    .getAll("galleryFiles")
+    .filter((value): value is File => value instanceof File && value.size > 0);
+
+  if (!(imageFile instanceof File) || imageFile.size === 0) {
+    throw new Error("A primary product image is required.");
+  }
+
+  const image = await saveUploadedProductImage(imageFile, handle, 0);
+  const uploadedGallery = await Promise.all(
+    galleryFiles.map((file, index) => saveUploadedProductImage(file, handle, index + 1))
+  );
+  const gallery = [image, ...uploadedGallery];
 
   const nextProduct: Product = {
     id: slugify(name) || randomUUID(),
@@ -247,6 +372,7 @@ export async function addProductAction(formData: FormData) {
 }
 
 export async function removeProductAction(formData: FormData) {
+  await requireAdminUser("/admin");
   const handle = String(formData.get("handle") ?? "").trim();
 
   if (!handle) {

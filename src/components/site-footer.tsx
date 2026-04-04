@@ -16,7 +16,7 @@ export function SiteFooter() {
         <Link href="/collection">Collection</Link>
         <Link href="/support">Support</Link>
         <Link href="/checkout">Checkout</Link>
-        <Link href="/admin">Admin</Link>
+        <Link href="/login">Admin Login</Link>
       </div>
 
       <div className="footer-meta">
